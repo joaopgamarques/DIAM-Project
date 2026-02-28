@@ -5,15 +5,22 @@
 
 {% block feed %}
 <div class="home-div">
-    <div class="container mt-4">
-        <h2>Your Favorite Recipes</h2>
-        <div class="row">
-            {% for favorite in favorites %}
-                {% include "network/_recipe_card.html" with recipe=favorite.recipe %}
-            {% empty %}
-                <p class="text-center">You haven't saved any favorites yet.</p>
-            {% endfor %}
-        </div>
+    <h2><i class="fa fa-heart me-2" style="color: var(--color-primary);"></i>Your Favorite Recipes</h2>
+    <div class="row">
+        {% for favorite in favorites %}
+            {% include "network/_recipe_card.html" with recipe=favorite.recipe %}
+        {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <i class="fa fa-heart-o"></i>
+                    <h3>No favorites yet</h3>
+                    <p>Browse recipes and save the ones you love to find them here.</p>
+                    <a href="{% url 'network:feed' %}" class="custom-btn-style mt-3">
+                        <i class="fa fa-cutlery me-1"></i> Browse Recipes
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
     </div>
 </div>
 {% endblock %}

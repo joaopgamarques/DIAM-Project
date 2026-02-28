@@ -6,11 +6,13 @@
 
 {% block feed %}
 <div class="home-div home-div--narrow">
-    <h2>Create an Account</h2>
+    <h2><i class="fa fa-user-plus me-2" style="color: var(--color-primary);"></i>Create an Account</h2>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit" class="custom-btn-style mt-3">Register</button>
+        <button type="submit" class="custom-btn-style mt-3">
+            <i class="fa fa-check me-1"></i> Register
+        </button>
     </form>
 </div>
 {% endblock %}

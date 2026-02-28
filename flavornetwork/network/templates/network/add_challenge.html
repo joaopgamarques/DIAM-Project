@@ -4,7 +4,7 @@
 
 {% block feed %}
 <div class="home-div">
-    <h2>Add New Challenge</h2>
+    <h2><i class="fa fa-plus-circle me-2" style="color: var(--color-primary);"></i>Add New Challenge</h2>
     <form enctype="multipart/form-data" method="post">
         {% csrf_token %}
         <div class="row">
@@ -39,7 +39,9 @@
                 </div>
             </div>
         </div>
-        <button type="submit" class="custom-btn-style mt-3">Create Challenge</button>
+        <button type="submit" class="custom-btn-style mt-3">
+            <i class="fa fa-check me-1"></i> Create Challenge
+        </button>
     </form>
 </div>
 {% endblock %}

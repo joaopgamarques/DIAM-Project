@@ -6,21 +6,24 @@
 {% block header %}{% endblock %}
 
 {% block main-container-div %}main-container-login{% endblock %}
-{% block feed-div %}{% endblock %}
 
 {% block feed %}
     <div class="login-container">
         <div class="login-logo">
-            <img alt="Flavor Network Logo" src="{% static 'network/images/logo-2.png' %}" class="my-logo">
+            <img alt="Flavor Network Logo" src="{% static 'network/images/logo-2.png' %}">
         </div>
         <div class="login-container-form">
             <form method="post" class="login-form">
                 {% csrf_token %}
                 {{ form.as_p }}
-                <button type="submit">Login</button>
-                <a href="{% url 'network:register' %}" class="btn btn-primary">Register</a>
+                <button type="submit">
+                    <i class="fa fa-sign-in me-2"></i>Sign In
+                </button>
+                <div style="text-align: center; color: var(--color-text-muted); font-size: 0.875rem; margin: 4px 0;">
+                    or
+                </div>
+                <a href="{% url 'network:register' %}" class="btn btn-primary">Create Account</a>
             </form>
         </div>
     </div>
-
 {% endblock %}

@@ -4,7 +4,7 @@
 
 {% block feed %}
 <div class="home-div">
-    <h2>Edit Challenge</h2>
+    <h2><i class="fa fa-pencil me-2" style="color: var(--color-primary);"></i>Edit Challenge</h2>
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.non_field_errors }}
@@ -44,7 +44,9 @@
                 {% endif %}
             </div>
         </div>
-        <button type="submit" class="custom-btn-style mt-3">Update Challenge</button>
+        <button type="submit" class="custom-btn-style mt-3">
+            <i class="fa fa-check me-1"></i> Update Challenge
+        </button>
     </form>
 </div>
 {% endblock %}

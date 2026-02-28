@@ -4,7 +4,7 @@
 
 {% block feed %}
 <div class="home-div">
-    <h2>Edit Recipe</h2>
+    <h2><i class="fa fa-pencil me-2" style="color: var(--color-primary);"></i>Edit Recipe</h2>
     <form enctype="multipart/form-data" method="post">
         {% csrf_token %}
         <div class="row">
@@ -57,7 +57,9 @@
                 </div>
             </div>
         </div>
-        <button type="submit" class="custom-btn-style mt-3">Save Recipe</button>
+        <button type="submit" class="custom-btn-style mt-3">
+            <i class="fa fa-check me-1"></i> Save Recipe
+        </button>
     </form>
 </div>
 {% endblock %}
