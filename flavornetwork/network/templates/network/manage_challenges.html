@@ -1,7 +1,9 @@
 {% extends "network/base.html" %}
 
+{% block title %}Manage Challenges{% endblock %}
+
 {% block feed %}
-<div class="home-div" style="width: 30%">
+<div class="home-div home-div--narrow">
     <h1>Manage Challenges</h1>
     <div>
         <form method="post" action="{% url 'network:manage-challenges' %}">
@@ -20,8 +22,8 @@
                     <option value="edit">Edit</option>
                     <option value="delete">Delete</option>
                 </select>
-            </div><br>
-            <button type="submit" class="custom-btn-style">Perform Action</button>
+            </div>
+            <button type="submit" class="custom-btn-style mt-3">Perform Action</button>
         </form>
     </div>
 </div>

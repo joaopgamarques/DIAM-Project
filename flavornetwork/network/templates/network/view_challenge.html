@@ -5,7 +5,7 @@
 
 {% block feed %}
     <div class="home-div">
-        <h1 class="challenge-title">{{ challenge.title }}</h1><br><br>
+        <h1 class="recipe-title">{{ challenge.title }}</h1>
         <div class="challenge-wrapper">
             <div class="challenge-image-container">
                 {% if challenge.image %}
@@ -31,17 +31,17 @@
                         {% for recipe in challenge.recipes.all %}
                             <li>
                                 <a href="{% url 'network:view-recipe' recipe.id %}">{{ recipe.title }}</a>
-                                <a href="{% url 'network:remove-recipe-from-challenge' challenge_id=challenge.id recipe_id=recipe.id %}"><img src="{% static 'network/images/red-cross.png' %}" alt="Add to Cookbook" class="red-cross"/></a>
+                                <a href="{% url 'network:remove-recipe-from-challenge' challenge_id=challenge.id recipe_id=recipe.id %}">
+                                    <img src="{% static 'network/images/red-cross.png' %}" alt="Remove" class="red-cross"/>
+                                </a>
                             </li>
                         {% empty %}
                             <li>No recipes submitted for this challenge yet.</li>
                         {% endfor %}
                     </ul>
-                    <br>
-                    <br>
                 </div>
                 {% if request.user.is_authenticated %}
-                    <div>
+                    <div class="mt-3">
                         <h3>Submit Your Recipe</h3>
                         <form method="post">
                             {% csrf_token %}
@@ -59,8 +59,7 @@
                                     {% endfor %}
                                 </select>
                             </div>
-                            <br>
-                            <button type="submit" class="custom-btn-style">Submit Recipe</button>
+                            <button type="submit" class="custom-btn-style mt-3">Submit Recipe</button>
                         </form>
                     </div>
                 {% endif %}

@@ -3,15 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% load static %}
 
-    <script src="{% static 'network/scripts/scripts.js' %}?{% now 'U' %}"></script>
     <title>{% block title %}Flavor Network{% endblock %}</title>
     {% load django_bootstrap5 %}
     {% bootstrap_css %}
     {% bootstrap_javascript %}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link href="{% static 'network/css/styles.css' %}?{% now 'U' %}" rel="stylesheet" type="text/css">
+    <script src="{% static 'network/scripts/scripts.js' %}?{% now 'U' %}"></script>
 </head>
 
 <body>
@@ -21,38 +23,46 @@
 
             {% block header-menu %}
                 <nav id="nav-bar" class="navbar navbar-expand-lg justify-content-between">
-                    <div class="d-flex">
-                        <img src="{% static 'network/images/logo-2.png' %}" alt="Flavor Network" style="max-height: 50px;">
+                    <div class="d-flex align-items-center">
+                        <img src="{% static 'network/images/logo-2.png' %}" alt="Flavor Network" class="nav-logo">
                     </div>
 
-                    <div class="d-flex justify-content-center flex-grow-1">
-                        <a href="{% url 'network:index' %}">Home</a>
-                        <a href="{% url 'network:feed' %}">Feed</a>
-                        {% if request.user.is_authenticated %}
-                            <a href="{% url 'network:view-cookbook' user.id %}">Cookbook</a>
-                            <a href="{% url 'network:view-favorites' %}">Favorites</a>
-                        {% endif %}
-                    </div>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
 
-                    <div class="d-flex justify-content-end">
-
-                        <div class="dropdown">
-                            <a href="#" class="dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                                <img src="{{ profile.image.url }}" alt="{{ profile.user.username }}" width="50" height="50" class="rounded-circle">
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                                <li><a class="dropdown-item" href="{% url 'network:profile' %}">Profile</a></li>
-                                <li><a class="dropdown-item" href="{% url 'network:logout' %}">Logout</a></li>
-                                {% if user.is_superuser %}
-                                    <li><a href="{% url 'network:manage-users' %}">Manage Users</a></li>
-                                    <li><a href="{% url 'network:add-challenge' %}">Add Challenge</a></li>
-                                    <li><a href="{% url 'network:manage-challenges' %}">Manage Challenges</a></li>
-                                {% endif %}
-
-                            </ul>
+                    <div class="collapse navbar-collapse" id="navbarContent">
+                        <div class="d-flex justify-content-center flex-grow-1">
+                            <a href="{% url 'network:index' %}">Home</a>
+                            <a href="{% url 'network:feed' %}">Feed</a>
+                            {% if request.user.is_authenticated %}
+                                <a href="{% url 'network:view-cookbook' user.id %}">Cookbook</a>
+                                <a href="{% url 'network:view-favorites' %}">Favorites</a>
+                            {% endif %}
                         </div>
 
-
+                        <div class="d-flex justify-content-end align-items-center">
+                            {% if request.user.is_authenticated %}
+                                <div class="dropdown">
+                                    <a href="#" class="dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <img src="{{ profile.image.url }}" alt="{{ profile.user.username }}" width="42" height="42" class="rounded-circle">
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                        <li><a class="dropdown-item" href="{% url 'network:profile' %}">Profile</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'network:logout' %}">Logout</a></li>
+                                        {% if user.is_superuser %}
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li><a class="dropdown-item" href="{% url 'network:manage-users' %}">Manage Users</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'network:add-challenge' %}">Add Challenge</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'network:manage-challenges' %}">Manage Challenges</a></li>
+                                        {% endif %}
+                                    </ul>
+                                </div>
+                            {% else %}
+                                <a href="{% url 'network:login' %}" class="custom-btn-style me-2">Login</a>
+                                <a href="{% url 'network:register' %}" class="custom-btn-style">Register</a>
+                            {% endif %}
+                        </div>
                     </div>
                 </nav>
             {% endblock %}
@@ -61,6 +71,17 @@
     </header>
 {% endblock %}
 
+{% if messages %}
+<div class="messages-container">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
 <div id="{% block main-container-div %}main-container{% endblock %}">
 
     {% block feed %}
@@ -68,15 +89,18 @@
 
 </div>
 
-</body>
-</html>
+<footer>
+    <p>&copy; 2024 Flavor Network. All rights reserved.</p>
+</footer>
 
 <script>
-    $( ".dropdown-toggle" ).click(function() {
-        if ( $('#home-div').hasClass('normal') ) {
+    $(".dropdown-toggle").click(function() {
+        if ($('#home-div').hasClass('normal')) {
             $('#home-div').removeClass('normal').addClass('open');
         } else {
             $('#home-div').removeClass('open').addClass('normal');
         }
     });
 </script>
+</body>
+</html>

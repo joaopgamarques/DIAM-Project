@@ -4,8 +4,8 @@
 {% block title %}Feed{% endblock %}
 
 {% block feed %}
-<div class="home-div" style="position: relative;">
-    <div id="feed-content" class="container mt-4" style="margin-right: 0; margin-left: 0; width: 100%;">
+<div class="home-div home-div--feed">
+    <div id="feed-content" class="container mt-4">
         {% for recipe in page_obj %}
         <div class="row mb-4 h-100">
             <!-- Recipe Image -->
@@ -18,8 +18,7 @@
             </div>
 
             <!-- Control Buttons -->
-            <div class="col-1 d-flex flex-column justify-content-center align-items-center p-2"
-                 style="min-width: 5%;">
+            <div class="col-1 d-flex flex-column justify-content-center align-items-center p-2 feed-controls">
                 <button class="img-btn btn mb-2" onclick="toggleDisplay('feed-info')">
                     <img src="{% static 'network/images/info-button.png' %}" alt="info">
                 </button>
@@ -56,7 +55,7 @@
                 </div>
                 <p>{{ recipe.description }}</p>
                 <h5 class="mt-0">Ingredients:</h5>
-                <ul style="text-align: left;">
+                <ul class="ingredients-list">
                     {% for ingredient in ingredients_list %}
                     <li>{{ ingredient }}</li>
                     {% endfor %}
@@ -64,7 +63,7 @@
             </div>
 
             <!-- Comments Section -->
-            <div id="feed-comments" style="display:none" class="col-4 detail-box">
+            <div id="feed-comments" class="col-4 detail-box feed-comments--hidden">
                 {% if comments %}
                 {% for comment in comments %}
                 <div class="comment">
@@ -88,7 +87,7 @@
     </div>
 
     <!-- Navigation buttons -->
-    <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);">
+    <div class="feed-pagination">
         {% if page_obj.has_previous %}
         <a href="?page={{ page_obj.previous_page_number }}"
            class="btn btn-outline-primary circular-btn blink-orange" onclick="handleClick(this)">
@@ -105,10 +104,7 @@
 </div>
 
 <script>
-    document.getElementById('star-btn').addEventListener('click', function () {
-        document.getElementById('star-img').src = "{% static 'network/images/star_selected.png' %}";
-    });
-    toggleDisplay();
+    toggleDisplay('feed-info');
 </script>
 
 {% endblock %}

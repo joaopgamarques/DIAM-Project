@@ -5,7 +5,7 @@
 
 {% block feed %}
     <div class="home-div">
-        <h1 class="recipe-title">{{ recipe.title }}</h1><br><br>
+        <h1 class="recipe-title">{{ recipe.title }}</h1>
         <div class="slider-content">
             <div class="slider-content-image">
                 {% if recipe.images %}
@@ -15,14 +15,11 @@
                 <div class="ratings" id=" {{ rating.score }}">
                     <form class="rate-form" action="" method="POST" id="{{ recipe.id }}">
                         {% csrf_token %}
-                        <link rel="stylesheet"
-                              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
                         <button type="submit" class="fa fa-star star-btn" id="first"></button>
                         <button type="submit" class="fa fa-star star-btn" id="second"></button>
                         <button type="submit" class="fa fa-star star-btn" id="third"></button>
                         <button type="submit" class="fa fa-star star-btn" id="fourth"></button>
                         <button type="submit" class="fa fa-star star-btn" id="fifth"></button>
-                        <br>
                     </form>
                     <div id="confirm-box"></div>
                 </div>
@@ -30,22 +27,24 @@
                 <div class="average-rating">
                     <strong>Average Rating:</strong>
                     <span>{{ average_rating }}</span> / 5
-                </div><br>
+                </div>
 
-                {% if request.user == recipe.user or request.user.is_superuser %}
-                    <a href="{% url 'network:edit-recipe' recipe.id %}" class="custom-btn-style">Edit Recipe</a>
-                    <a href="{% url 'network:delete-recipe' recipe.id %}" class="custom-btn-style"
-                       onclick="return confirm('Are you sure you want to delete this recipe?');">Delete Recipe</a>
-                {% endif %}
-                {% if request.user.is_authenticated and request.user != recipe.user %}
-                    {% if is_favorite %}
-                        <a href="{% url 'network:remove-from-favorites' recipe.id %}" class="custom-btn-style">Remove
-                            from Favorites</a>
-                    {% else %}
-                        <a href="{% url 'network:add-to-favorites' recipe.id %}" class="custom-btn-style">Add to
-                            Favorites</a>
+                <div class="recipe-actions mt-3">
+                    {% if request.user == recipe.user or request.user.is_superuser %}
+                        <a href="{% url 'network:edit-recipe' recipe.id %}" class="custom-btn-style">Edit Recipe</a>
+                        <a href="{% url 'network:delete-recipe' recipe.id %}" class="custom-btn-style"
+                           onclick="return confirm('Are you sure you want to delete this recipe?');">Delete Recipe</a>
                     {% endif %}
-                {% endif %}
+                    {% if request.user.is_authenticated and request.user != recipe.user %}
+                        {% if is_favorite %}
+                            <a href="{% url 'network:remove-from-favorites' recipe.id %}" class="custom-btn-style">Remove
+                                from Favorites</a>
+                        {% else %}
+                            <a href="{% url 'network:add-to-favorites' recipe.id %}" class="custom-btn-style">Add to
+                                Favorites</a>
+                        {% endif %}
+                    {% endif %}
+                </div>
             </div>
             <div class="slider-content-text">
                 <div>
@@ -57,7 +56,7 @@
                     <p>{{ recipe.publication_date|date:"Y-m-d" }}</p>
                 </div>
                 <div class="recipe-small-field">
-                    <div class>
+                    <div>
                         <strong>Prep Time:</strong>
                         <p>{{ recipe.preparation_time }} minutes</p>
                     </div>
@@ -97,7 +96,7 @@
             </div>
         </div>
 
-        <h3>Comments</h3>
+        <h3 class="mt-4">Comments</h3>
         {% for comment in comments %}
             <div class="comment">
                 <strong>{{ comment.user.username }}</strong> ({{ comment.publication_date|date:"Y-m-d H:i" }}):
@@ -108,7 +107,7 @@
         {% endfor %}
 
         {% if request.user.is_authenticated %}
-            <form method="post">
+            <form method="post" class="mt-3">
                 {% csrf_token %}
                 {{ comment_form.as_p }}
                 <button type="submit" class="custom-btn-style">Add Comment</button>
@@ -117,8 +116,4 @@
 
     </div>
     <script>startRating()</script>
-    <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
 {% endblock %}

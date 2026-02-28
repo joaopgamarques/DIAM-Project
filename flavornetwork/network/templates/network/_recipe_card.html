@@ -1,0 +1,15 @@
+{% load static %}
+<div class="col-md-4 col-sm-6 mb-4">
+    <div class="card recipe-card">
+        {% if recipe.images %}
+            <img src="{{ recipe.images.url }}" alt="{{ recipe.title }}" class="card-img-top">
+        {% else %}
+            <img src="{% static 'network/images/default_recipe.webp' %}" alt="Default" class="card-img-top">
+        {% endif %}
+        <div class="card-body">
+            <h5 class="card-title text-truncate">{{ recipe.title }}</h5>
+            <p class="card-text card-text--truncated">{{ recipe.description }}</p>
+            <a href="{% url 'network:view-recipe' recipe.id %}" class="custom-btn-style mt-2">View Recipe</a>
+        </div>
+    </div>
+</div>
