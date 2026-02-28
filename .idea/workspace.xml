@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="334a8e1b-70a1-4204-9c28-66f037fc7135" name="Changes" comment="Delete Hello World" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/joaop/PycharmProjects/DIAM-Project" value="2fgoG3XYuVl9T58Nx8YSSseNSPx" />
+    </persistenceIdMap>
+  </component>
+  <component name="DjangoConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)">
+    <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+        <option value="Python Script" />
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="dev/jm-1" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;joaopgamarques&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Rcarvalho18/Diam_project.git&quot;,
+    &quot;accountId&quot;: &quot;124905fd-3ff4-43e0-b3e5-e2fc73406812&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$USER_HOME$/AppData/Local/Programs/Python/Python312/Lib/threading.py" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="2fgoG3XYuVl9T58Nx8YSSseNSPx" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "DefaultHtmlFileTemplate": "HTML File",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.pycharm.django.structure.promotion.once.per.project": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "ai.playground.ignore.import.keys.banner.in.settings": "true",
+    "last_opened_file_path": "C:/Users/joaop/PycharmProjects/DIAM-Project",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
+      <module name="DIAM-Project" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="Tox" factoryName="Tox">
+      <module name="DIAM-Project" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="tests" factoryName="Autodetect">
+      <module name="DIAM-Project" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;&quot;" />
+      <option name="_new_targetType" value="&quot;PATH&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="tests" factoryName="Doctests">
+      <module name="DIAM-Project" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="CLASS_NAME" value="" />
+      <option name="METHOD_NAME" value="" />
+      <option name="FOLDER_NAME" value="" />
+      <option name="TEST_TYPE" value="TEST_SCRIPT" />
+      <option name="PATTERN" value="" />
+      <option name="USE_PATTERN" value="false" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-PY-253.31033.139" />
+        <option value="bundled-python-sdk-2653e85de345-6d6dccd035ac-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.31033.139" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="334a8e1b-70a1-4204-9c28-66f037fc7135" name="Changes" comment="" />
+      <created>1714231983688</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1714231983688</updated>
+      <workItem from="1714231984884" duration="3615000" />
+      <workItem from="1714241828598" duration="2298000" />
+      <workItem from="1714253569324" duration="147000" />
+      <workItem from="1714254764189" duration="564000" />
+      <workItem from="1714296974962" duration="48000" />
+      <workItem from="1714297622265" duration="15459000" />
+      <workItem from="1714338907801" duration="2203000" />
+      <workItem from="1714370851417" duration="448000" />
+      <workItem from="1714372012613" duration="752000" />
+      <workItem from="1714497816477" duration="1852000" />
+      <workItem from="1714518627520" duration="24000" />
+      <workItem from="1714766201790" duration="1748000" />
+      <workItem from="1714768095793" duration="13324000" />
+      <workItem from="1714814899982" duration="392000" />
+      <workItem from="1714815804955" duration="77000" />
+      <workItem from="1714836226013" duration="40686000" />
+      <workItem from="1714940655273" duration="68000" />
+      <workItem from="1715019519580" duration="34869000" />
+      <workItem from="1715190863447" duration="203000" />
+      <workItem from="1715194930536" duration="8893000" />
+      <workItem from="1715238727321" duration="4000" />
+      <workItem from="1715274098429" duration="57000" />
+      <workItem from="1715373683263" duration="94000" />
+      <workItem from="1715373789649" duration="923000" />
+      <workItem from="1715374762551" duration="734000" />
+      <workItem from="1772276252347" duration="154000" />
+      <workItem from="1772276436535" duration="3174000" />
+    </task>
+    <task id="LOCAL-00001" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714232602311</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1714232602311</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714241424655</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1714241424655</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714254997252</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1714254997252</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714340838173</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1714340838173</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714372499322</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1714372499322</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714372677715</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1714372677715</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714774835055</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1714774835055</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714809879791</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1714809879791</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714812939268</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1714812939268</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714849595235</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1714849595235</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714856685291</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1714856685291</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714858925337</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1714858925337</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714866440716</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1714866440716</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714895863496</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1714895863496</updated>
+    </task>
+    <task id="LOCAL-00015" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714899151360</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1714899151360</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714902305098</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1714902305098</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714905193380</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1714905193380</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714914434983</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1714914434983</updated>
+    </task>
+    <task id="LOCAL-00019" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714915290238</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1714915290238</updated>
+    </task>
+    <task id="LOCAL-00020" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714915308836</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1714915308836</updated>
+    </task>
+    <task id="LOCAL-00021" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1714927715702</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1714927715702</updated>
+    </task>
+    <task id="LOCAL-00022" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1715022504094</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1715022504094</updated>
+    </task>
+    <task id="LOCAL-00023" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1715023138730</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1715023138730</updated>
+    </task>
+    <task id="LOCAL-00024" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1715023260342</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1715023260342</updated>
+    </task>
+    <task id="LOCAL-00025" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1715101850324</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1715101850324</updated>
+    </task>
+    <task id="LOCAL-00026" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1715111130023</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1715111130023</updated>
+    </task>
+    <task id="LOCAL-00027" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1715196668882</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1715196668882</updated>
+    </task>
+    <task id="LOCAL-00028" summary="Delete Hello World">
+      <option name="closed" value="true" />
+      <created>1715214247722</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1715214247722</updated>
+    </task>
+    <option name="localTasksCounter" value="29" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <ignored-roots>
+      <path value="$PROJECT_DIR$" />
+    </ignored-roots>
+    <MESSAGE value="Delete Hello World" />
+    <option name="LAST_COMMIT_MESSAGE" value="Delete Hello World" />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>
