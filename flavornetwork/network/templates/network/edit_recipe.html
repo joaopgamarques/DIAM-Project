@@ -1,7 +1,8 @@
 {% extends "network/base.html" %}
 
-{% block feed %}
+{% block title %}Edit Recipe{% endblock %}
 
+{% block feed %}
 <div class="home-div">
     <h2>Edit Recipe</h2>
     <form enctype="multipart/form-data" method="post">
@@ -56,8 +57,7 @@
                 </div>
             </div>
         </div>
-        <br>
-        <button type="submit" class="custom-btn-style">Save Recipe</button>
+        <button type="submit" class="custom-btn-style mt-3">Save Recipe</button>
     </form>
 </div>
 {% endblock %}

@@ -4,15 +4,13 @@
 {% block title %}Edit Profile{% endblock %}
 
 {% block feed %}
-
-<div class="home-div" style="width: 30%">
+<div class="home-div home-div--narrow">
     <div class="profile-info">
         <h2>Edit Profile</h2>
         <form method="post" enctype="multipart/form-data">
             {% csrf_token %}
             {{ form.as_p }}
-            <br>
-            <button type="submit" class="custom-btn-style">Save changes</button>
+            <button type="submit" class="custom-btn-style mt-3">Save changes</button>
         </form>
     </div>
 </div>

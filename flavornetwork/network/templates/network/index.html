@@ -4,21 +4,14 @@
 {% block title %}Home{% endblock %}
 
 {% block feed %}
-    <!-- Including Bootstrap CSS and JS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/css/bootstrap.min.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/js/bootstrap.min.js"></script>
-
     <div class="home-div">
         <!-- Carousel for Challenges -->
         <div id="challengesCarousel" class="carousel slide" data-bs-ride="carousel">
             <div class="carousel-inner">
                 {% for challenge in challenges %}
-                    <div class="carousel-item {% if forloop.first %}active{% endif %}" style="height: 300px;">
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
                         {% if challenge.image and challenge.image.url %}
-                            <img class="d-block w-100 h-100" src="{{ challenge.image.url }}" alt="{{ challenge.title }}"
-                                 style="object-fit: cover;">
+                            <img class="d-block w-100 h-100" src="{{ challenge.image.url }}" alt="{{ challenge.title }}">
                         {% endif %}
                     </div>
                 {% endfor %}
@@ -40,7 +33,7 @@
             {% for challenge in challenges %}
                 <div class="card mb-4 {% if not forloop.first %}d-none{% endif %}"
                      id="challengeInfo{{ forloop.counter }}">
-                    <div class="card-body" style="background-color: #f9f1e7">
+                    <div class="card-body">
                         <h5 class="card-title">{{ challenge.title }}</h5>
                         <p class="card-text">{{ challenge.description }}</p>
                         <p class="card-text"><small class="text-muted">Starts: {{ challenge.start_date }} -
@@ -54,14 +47,16 @@
     </div>
 
     <script>
-        // Handle carousel slide event to update visible challenge info.
         var challengeCarousel = document.getElementById('challengesCarousel');
-        challengeCarousel.addEventListener('slide.bs.carousel', function (event) {
-            var activeItemIndex = event.to; // Index of the new active carousel item.
-            var cards = document.querySelectorAll('.card');
-            cards.forEach(card => card.classList.add('d-none')); // Hide all cards.
-            document.querySelector('#challengeInfo' + (activeItemIndex + 1)).classList.remove('d-none'); // Show the correct card.
-        });
+        if (challengeCarousel) {
+            challengeCarousel.addEventListener('slide.bs.carousel', function (event) {
+                var activeItemIndex = event.to;
+                var cards = document.querySelectorAll('[id^="challengeInfo"]');
+                cards.forEach(card => card.classList.add('d-none'));
+                var target = document.querySelector('#challengeInfo' + (activeItemIndex + 1));
+                if (target) target.classList.remove('d-none');
+            });
+        }
     </script>
 
 {% endblock %}
