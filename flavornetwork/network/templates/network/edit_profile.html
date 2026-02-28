@@ -5,13 +5,18 @@
 
 {% block feed %}
 <div class="home-div home-div--narrow">
-    <div class="profile-info">
-        <h2>Edit Profile</h2>
-        <form method="post" enctype="multipart/form-data">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit" class="custom-btn-style mt-3">Save changes</button>
-        </form>
-    </div>
+    <h2><i class="fa fa-pencil me-2" style="color: var(--color-primary);"></i>Edit Profile</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="custom-btn-style">
+                <i class="fa fa-check me-1"></i> Save Changes
+            </button>
+            <a href="{% url 'network:profile' %}" class="custom-btn-style" style="background-color: var(--color-text-secondary);">
+                Cancel
+            </a>
+        </div>
+    </form>
 </div>
 {% endblock %}

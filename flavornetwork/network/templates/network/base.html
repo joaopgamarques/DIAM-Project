@@ -12,6 +12,7 @@
     {% bootstrap_javascript %}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="{% static 'network/css/styles.css' %}?{% now 'U' %}" rel="stylesheet" type="text/css">
     <script src="{% static 'network/scripts/scripts.js' %}?{% now 'U' %}"></script>
 </head>
@@ -19,55 +20,94 @@
 <body>
 {% block header %}
     <header>
-        <div id="{% block top-bar-class %}top-bar{% endblock %}">
+        <nav id="nav-bar" class="navbar navbar-expand-lg">
+            <div class="container-fluid px-3 px-lg-4">
+                <a class="navbar-brand d-flex align-items-center" href="{% url 'network:index' %}">
+                    <img src="{% static 'network/images/logo-2.png' %}" alt="Flavor Network" class="nav-logo">
+                </a>
 
-            {% block header-menu %}
-                <nav id="nav-bar" class="navbar navbar-expand-lg justify-content-between">
-                    <div class="d-flex align-items-center">
-                        <img src="{% static 'network/images/logo-2.png' %}" alt="Flavor Network" class="nav-logo">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent" aria-controls="navbarContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'network:index' %}">
+                                <i class="fa fa-home me-1"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'network:feed' %}">
+                                <i class="fa fa-cutlery me-1"></i> Feed
+                            </a>
+                        </li>
+                        {% if request.user.is_authenticated %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'network:view-cookbook' user.id %}">
+                                    <i class="fa fa-book me-1"></i> Cookbook
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'network:view-favorites' %}">
+                                    <i class="fa fa-heart me-1"></i> Favorites
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+
+                    <div class="d-flex align-items-center nav-actions">
+                        {% if request.user.is_authenticated %}
+                            <div class="dropdown">
+                                <a href="#" class="dropdown-toggle d-flex align-items-center text-decoration-none"
+                                   id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img src="{{ profile.image.url }}" alt="{{ profile.user.username }}"
+                                         width="36" height="36" class="rounded-circle border border-2"
+                                         style="border-color: var(--color-primary) !important;">
+                                    <span class="ms-2 d-none d-lg-inline fw-500 text-dark">{{ profile.user.first_name }}</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="userDropdown">
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'network:profile' %}">
+                                            <i class="fa fa-user me-2 text-muted"></i>Profile
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'network:logout' %}">
+                                            <i class="fa fa-sign-out me-2 text-muted"></i>Logout
+                                        </a>
+                                    </li>
+                                    {% if user.is_superuser %}
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li class="dropdown-header">Admin</li>
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'network:manage-users' %}">
+                                                <i class="fa fa-users me-2 text-muted"></i>Manage Users
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'network:add-challenge' %}">
+                                                <i class="fa fa-plus-circle me-2 text-muted"></i>Add Challenge
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'network:manage-challenges' %}">
+                                                <i class="fa fa-trophy me-2 text-muted"></i>Manage Challenges
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        {% else %}
+                            <a href="{% url 'network:login' %}" class="btn nav-btn-login me-2">Login</a>
+                            <a href="{% url 'network:register' %}" class="btn nav-btn-register">Register</a>
+                        {% endif %}
                     </div>
-
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-
-                    <div class="collapse navbar-collapse" id="navbarContent">
-                        <div class="d-flex justify-content-center flex-grow-1">
-                            <a href="{% url 'network:index' %}">Home</a>
-                            <a href="{% url 'network:feed' %}">Feed</a>
-                            {% if request.user.is_authenticated %}
-                                <a href="{% url 'network:view-cookbook' user.id %}">Cookbook</a>
-                                <a href="{% url 'network:view-favorites' %}">Favorites</a>
-                            {% endif %}
-                        </div>
-
-                        <div class="d-flex justify-content-end align-items-center">
-                            {% if request.user.is_authenticated %}
-                                <div class="dropdown">
-                                    <a href="#" class="dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <img src="{{ profile.image.url }}" alt="{{ profile.user.username }}" width="42" height="42" class="rounded-circle">
-                                    </a>
-                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                                        <li><a class="dropdown-item" href="{% url 'network:profile' %}">Profile</a></li>
-                                        <li><a class="dropdown-item" href="{% url 'network:logout' %}">Logout</a></li>
-                                        {% if user.is_superuser %}
-                                            <li><hr class="dropdown-divider"></li>
-                                            <li><a class="dropdown-item" href="{% url 'network:manage-users' %}">Manage Users</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'network:add-challenge' %}">Add Challenge</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'network:manage-challenges' %}">Manage Challenges</a></li>
-                                        {% endif %}
-                                    </ul>
-                                </div>
-                            {% else %}
-                                <a href="{% url 'network:login' %}" class="custom-btn-style me-2">Login</a>
-                                <a href="{% url 'network:register' %}" class="custom-btn-style">Register</a>
-                            {% endif %}
-                        </div>
-                    </div>
-                </nav>
-            {% endblock %}
-
-        </div>
+                </div>
+            </div>
+        </nav>
     </header>
 {% endblock %}
 
@@ -82,25 +122,25 @@
 </div>
 {% endif %}
 
-<div id="{% block main-container-div %}main-container{% endblock %}">
-
+<main id="{% block main-container-div %}main-container{% endblock %}">
     {% block feed %}
     {% endblock %}
-
-</div>
+</main>
 
 <footer>
-    <p>&copy; 2024 Flavor Network. All rights reserved.</p>
+    <div class="footer-content">
+        <p><i class="fa fa-cutlery me-2"></i>Flavor Network &copy; 2024 &mdash; Share your culinary passion</p>
+    </div>
 </footer>
 
 <script>
-    $(".dropdown-toggle").click(function() {
-        if ($('#home-div').hasClass('normal')) {
-            $('#home-div').removeClass('normal').addClass('open');
-        } else {
-            $('#home-div').removeClass('open').addClass('normal');
-        }
-    });
+    // Auto-dismiss alerts after 4 seconds
+    setTimeout(function() {
+        document.querySelectorAll('.messages-container .alert').forEach(function(alert) {
+            var bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+            bsAlert.close();
+        });
+    }, 4000);
 </script>
 </body>
 </html>

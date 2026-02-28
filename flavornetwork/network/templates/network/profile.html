@@ -4,20 +4,25 @@
 
 {% block feed %}
 <div class="profile-container">
-    <div>
+    <div class="text-center">
         {% if profile.image %}
             <img src="{{ profile.image.url }}" alt="{{ profile.user.username }}'s profile image" class="profile-image">
         {% else %}
             <img src="{% static 'network/images/default_profile.png' %}" alt="Default profile image" class="profile-image">
         {% endif %}
-        <h3 class="profile-name mt-2">{{ profile.user.get_full_name }}</h3>
+        <h3 class="profile-name mt-3">{{ profile.user.get_full_name }}</h3>
+        <p class="text-muted" style="font-size: 0.875rem;">@{{ profile.user.username }}</p>
     </div>
     <div class="profile-info">
-        <h2>Profile Information</h2>
+        <h2><i class="fa fa-user me-2" style="color: var(--color-primary);"></i>Profile Information</h2>
         <p><strong>Email:</strong> {{ profile.user.email }}</p>
-        <p><strong>Culinary Preferences:</strong> {{ profile.culinary_preferences }}</p>
-        <p><strong>Dietary Restrictions:</strong> {{ profile.dietary_restrictions }}</p>
-        <a href="{% url 'network:edit-profile' %}" class="custom-btn-style mt-2">Edit Profile</a>
+        <p><strong>Culinary Preferences:</strong> {{ profile.culinary_preferences|default:"Not set" }}</p>
+        <p><strong>Dietary Restrictions:</strong> {{ profile.dietary_restrictions|default:"None" }}</p>
+        <div class="mt-4">
+            <a href="{% url 'network:edit-profile' %}" class="custom-btn-style">
+                <i class="fa fa-pencil me-1"></i> Edit Profile
+            </a>
+        </div>
     </div>
 </div>
 {% endblock %}

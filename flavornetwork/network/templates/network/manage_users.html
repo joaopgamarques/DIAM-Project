@@ -4,19 +4,21 @@
 
 {% block feed %}
 <div class="home-div home-div--narrow">
-    <h1>Manage Users</h1>
-    <div>
-        <form action="{% url 'network:delete-user' %}" method="post" onsubmit="return confirmDeleteUser();" class="form-group">
-            {% csrf_token %}
+    <h2><i class="fa fa-users me-2" style="color: var(--color-primary);"></i>Manage Users</h2>
+    <form action="{% url 'network:delete-user' %}" method="post" onsubmit="return confirmDeleteUser();">
+        {% csrf_token %}
+        <div class="form-group">
             <label for="user_id">Select User:</label>
             <select id="user_id" name="user_id" class="form-control" required>
                 {% for user in users %}
                     <option value="{{ user.id }}">{{ user.username }}</option>
                 {% endfor %}
             </select>
-            <button type="submit" class="custom-btn-style mt-3">Remove User</button>
-        </form>
-    </div>
+        </div>
+        <button type="submit" class="custom-btn-style mt-3" style="background-color: #dc3545;">
+            <i class="fa fa-trash me-1"></i> Remove User
+        </button>
+    </form>
 </div>
 <script>
     function confirmDeleteUser() {

@@ -6,16 +6,29 @@
 
 {% block feed %}
     <div class="home-div">
-        <div class="container mt-4">
-            <h2>Your Cookbook</h2>
-            <div class="row">
-                {% for recipe in cookbook.recipes.all %}
-                    {% include "network/_recipe_card.html" with recipe=recipe %}
-                {% empty %}
-                    <p class="text-center">No recipes in your cookbook yet.</p>
-                {% endfor %}
-            </div>
-            <a href="{% url 'network:add-recipe' %}" class="custom-btn-style mt-3">Add New Recipe</a>
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3" style="border-bottom: 2px solid rgba(232, 133, 12, 0.08);">
+            <h2 class="mb-0" style="border: none; padding: 0;">
+                <i class="fa fa-book me-2" style="color: var(--color-primary);"></i>Your Cookbook
+            </h2>
+            <a href="{% url 'network:add-recipe' %}" class="custom-btn-style">
+                <i class="fa fa-plus me-1"></i> Add Recipe
+            </a>
+        </div>
+        <div class="row">
+            {% for recipe in cookbook.recipes.all %}
+                {% include "network/_recipe_card.html" with recipe=recipe %}
+            {% empty %}
+                <div class="col-12">
+                    <div class="empty-state">
+                        <i class="fa fa-book"></i>
+                        <h3>Your cookbook is empty</h3>
+                        <p>Start adding your favorite recipes to build your personal cookbook.</p>
+                        <a href="{% url 'network:add-recipe' %}" class="custom-btn-style mt-3">
+                            <i class="fa fa-plus me-1"></i> Add Your First Recipe
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
         </div>
     </div>
 {% endblock %}
