@@ -11,7 +11,8 @@ from django.urls import reverse
 from django.utils import timezone
 
 from rest_framework import generics, status
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from .forms import (
@@ -32,13 +33,11 @@ def is_superuser(user):
 @login_required(login_url='network:login')
 def index(request):
     """Home page with active challenges carousel."""
-    published_recipes = Recipe.objects.filter(status='published')
     challenges = Challenge.objects.filter(
         start_date__lte=timezone.now(),
         end_date__gte=timezone.now()
     )
     return render(request, 'network/index.html', {
-        'published_recipes': published_recipes,
         'profile': request.user.profile,
         'challenges': challenges,
     })
@@ -153,8 +152,8 @@ def view_recipe(request, recipe_id):
     recipe = get_object_or_404(Recipe, pk=recipe_id)
     is_favorite = Favorite.objects.filter(user=request.user, recipe=recipe).exists()
     average_rating = Rating.objects.filter(recipe=recipe).aggregate(Avg('score'))['score__avg'] or 0
-    user_rating = Rating.objects.filter(user=request.user, recipe=recipe_id).first()
-    comments = Comment.objects.filter(recipe=recipe).order_by('-publication_date')
+    user_rating = Rating.objects.filter(user=request.user, recipe=recipe).first()
+    comments = Comment.objects.filter(recipe=recipe).select_related('user').order_by('-publication_date')
     comment_form = CommentForm(request.POST or None, auto_id=False)
 
     if request.method == 'POST' and comment_form.is_valid():
@@ -210,7 +209,9 @@ def edit_recipe(request, recipe_id):
 
 @login_required(login_url='network:login')
 def add_to_favorites(request, recipe_id):
-    """Add a recipe to the user's favorites."""
+    """Add a recipe to the user's favorites (POST only)."""
+    if request.method != 'POST':
+        return HttpResponseNotAllowed(['POST'])
     recipe = get_object_or_404(Recipe, pk=recipe_id)
     favorite, created = Favorite.objects.get_or_create(user=request.user, recipe=recipe)
     if created:
@@ -223,7 +224,9 @@ def add_to_favorites(request, recipe_id):
 @login_required(login_url='network:login')
 def view_favorites(request):
     """Display the user's favorite recipes."""
-    user_favorites = Favorite.objects.filter(user=request.user)
+    user_favorites = Favorite.objects.filter(
+        user=request.user
+    ).select_related('recipe', 'recipe__user')
     return render(request, 'network/view_favorites.html', {
         'favorites': user_favorites,
         'profile': request.user.profile,
@@ -232,7 +235,9 @@ def view_favorites(request):
 
 @login_required(login_url='network:login')
 def remove_from_favorites(request, recipe_id):
-    """Remove a recipe from the user's favorites."""
+    """Remove a recipe from the user's favorites (POST only)."""
+    if request.method != 'POST':
+        return HttpResponseNotAllowed(['POST'])
     recipe = get_object_or_404(Recipe, pk=recipe_id)
     deleted_count, _ = Favorite.objects.filter(user=request.user, recipe=recipe).delete()
     if deleted_count:
@@ -244,7 +249,9 @@ def remove_from_favorites(request, recipe_id):
 
 @login_required(login_url='network:login')
 def delete_recipe(request, recipe_id):
-    """Delete a recipe (owner or superuser only)."""
+    """Delete a recipe (owner or superuser only, POST only)."""
+    if request.method != 'POST':
+        return HttpResponseNotAllowed(['POST'])
     recipe = get_object_or_404(Recipe, pk=recipe_id)
     if request.user == recipe.user or request.user.is_superuser:
         recipe.delete()
@@ -367,18 +374,6 @@ def manage_challenges(request):
 
 
 @user_passes_test(is_superuser, login_url='network:login')
-def delete_challenge(request):
-    """Delete a challenge (superuser only, POST only)."""
-    if request.method != 'POST':
-        return HttpResponseNotAllowed(['POST'])
-    challenge_id = request.POST.get('challenge_id')
-    challenge = get_object_or_404(Challenge, pk=challenge_id)
-    challenge.delete()
-    messages.success(request, "Challenge deleted successfully.")
-    return redirect('network:manage-challenges')
-
-
-@user_passes_test(is_superuser, login_url='network:login')
 def edit_challenge(request, challenge_id):
     """Edit an existing challenge (superuser only)."""
     challenge = get_object_or_404(Challenge, pk=challenge_id)
@@ -459,6 +454,7 @@ def remove_recipe_from_challenge(request, challenge_id, recipe_id):
 # ============================================
 
 @api_view(['POST'])
+@permission_classes([IsAuthenticated])
 def create_message(request):
     """Create a new direct message."""
     serializer = MessageSerializer(data=request.data)
@@ -472,9 +468,11 @@ class UserListView(generics.ListAPIView):
     """List all users."""
     queryset = User.objects.all()
     serializer_class = UserSerializer
+    permission_classes = [IsAuthenticated]
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def get_user_messages(request):
     """Retrieve all messages for a user (sent and received)."""
     user_id = request.query_params.get('user_id')
@@ -486,6 +484,7 @@ def get_user_messages(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def get_user_detail(request, pk):
     """Retrieve details of a specific user."""
     try:

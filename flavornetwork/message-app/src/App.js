@@ -135,7 +135,7 @@ function App() {
 
         {/* Footer */}
         <footer className="app-footer">
-          <p>Flavor Network &copy; 2024 — Message Center</p>
+          <p>Flavor Network &copy; {new Date().getFullYear()} — Message Center</p>
         </footer>
       </div>
     </Router>

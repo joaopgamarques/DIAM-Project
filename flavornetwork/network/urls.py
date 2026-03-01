@@ -56,9 +56,6 @@ urlpatterns = [
     path('manage-challenges/', views.manage_challenges, name='manage-challenges'),
     # This URL directs to the edit page for a specific challenge.
     path('challenge/<int:challenge_id>/edit/', views.edit_challenge, name='edit-challenge'),
-    # This URL handles the deletion of a challenge based on a POST request.
-    # The view will check if the user is a superuser before allowing the challenge to be deleted.
-    path('challenge/delete/', views.delete_challenge, name='delete-challenge'),
     # This URL directs to a view that lists all the users, allowing superusers to manage user accounts.
     path('manage-users/', views.manage_users, name='manage-users'),
     # This URL handles the deletion of a user.
