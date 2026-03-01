@@ -72,6 +72,9 @@ class Rating(models.Model):
     score = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
     comment = models.TextField(blank=True)
 
+    class Meta:
+        unique_together = ['user', 'recipe']
+
     def clean(self):
         if not (1 <= self.score <= 5):
             raise ValidationError('Score must be between 1 and 5.')
@@ -104,6 +107,9 @@ class RecipeChallenge(models.Model):
     recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE)
     challenge = models.ForeignKey(Challenge, on_delete=models.CASCADE)
     submission_date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ['recipe', 'challenge']
 
     def __str__(self):
         return f"{self.recipe.title} in {self.challenge.title}"

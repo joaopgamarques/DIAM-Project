@@ -64,6 +64,16 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
 ]
 
+# Message app URL (React SPA)
+MESSAGE_APP_URL = os.environ.get('MESSAGE_APP_URL', 'http://localhost:3000')
+
+# Django REST Framework
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+}
+
 ROOT_URLCONF = 'flavornetwork.urls'
 
 TEMPLATES = [
@@ -77,6 +87,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'network.context_processors.global_settings',
             ],
         },
     },
@@ -133,10 +144,6 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
 STATIC_URL = 'static/'
-
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'network', 'static', 'network'),
-]
 
 # Media files (uploads)
 MEDIA_URL = '/media/'

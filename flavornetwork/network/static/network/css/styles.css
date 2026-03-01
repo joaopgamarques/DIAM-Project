@@ -355,15 +355,6 @@ footer {
     border-bottom: 2px solid var(--color-primary-subtle);
 }
 
-.home-div.open {
-    width: 100%;
-}
-
-.home-div--feed {
-    position: relative;
-    padding-bottom: 80px;
-}
-
 .home-div--narrow {
     max-width: 600px;
     width: 100%;
@@ -663,6 +654,22 @@ footer {
     border-color: var(--color-primary-dark) !important;
 }
 
+.custom-btn-style.btn-danger {
+    background-color: #dc3545;
+}
+
+.custom-btn-style.btn-danger:hover {
+    background-color: #bb2d3b;
+}
+
+.custom-btn-style.btn-secondary {
+    background-color: var(--color-text-secondary);
+}
+
+.custom-btn-style.btn-secondary:hover {
+    background-color: #555b63;
+}
+
 /* ============================================
    Recipe Detail Layout
    ============================================ */
@@ -735,6 +742,15 @@ footer {
     color: var(--color-primary);
 }
 
+.recipe-meta-header {
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.recipe-author-name {
+    color: var(--color-text-primary);
+    font-weight: 500;
+}
+
 .recipe-actions {
     display: flex;
     flex-wrap: wrap;
@@ -752,6 +768,13 @@ footer {
     background: var(--color-bg-page);
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border-light);
+}
+
+.rating-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+    font-weight: 500;
 }
 
 .checked {
@@ -815,6 +838,10 @@ footer {
 .comment p {
     margin: 6px 0 0;
     color: var(--color-text-primary);
+}
+
+.comment-empty {
+    font-size: var(--font-size-sm);
 }
 
 /* ============================================
@@ -989,7 +1016,7 @@ footer {
 .feed-pagination .page-item.active .page-link {
     background-color: var(--color-primary);
     border-color: var(--color-primary);
-    color: white;
+    color: var(--color-text-on-primary);
 }
 
 /* ============================================
@@ -1178,10 +1205,6 @@ textarea.form-control {
 
     .challenge-wrapper {
         flex-direction: column;
-    }
-
-    .detail-box {
-        width: 100%;
     }
 
     #challengesCarousel .carousel-item {
