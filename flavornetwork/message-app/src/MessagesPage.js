@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import './App.css';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
+const API_URL = process.env.REACT_APP_API_URL || '';
 
 function MessagesPage() {
     const { userId } = useParams();
@@ -16,14 +16,16 @@ function MessagesPage() {
         setError('');
 
         Promise.all([
-            fetch(`${API_URL}/network/api/users/${userId}`, {
-                headers: { 'Content-Type': 'application/json' }
+            fetch(`${API_URL}/network/api/users/${userId}/`, {
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
             }).then(res => {
                 if (!res.ok) throw new Error('Failed to load user');
                 return res.json();
             }),
             fetch(`${API_URL}/network/api/messages/by_user/?user_id=${userId}`, {
-                headers: { 'Content-Type': 'application/json' }
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
             }).then(res => {
                 if (!res.ok) throw new Error('Failed to load messages');
                 return res.json();

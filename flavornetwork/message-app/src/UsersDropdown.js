@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
+const API_URL = process.env.REACT_APP_API_URL || '';
 
 function UsersDropdown({ label, onChange, value }) {
     const [users, setUsers] = useState([]);
@@ -9,7 +9,8 @@ function UsersDropdown({ label, onChange, value }) {
 
     useEffect(() => {
         fetch(`${API_URL}/network/api/users/`, {
-            headers: { 'Content-Type': 'application/json' }
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
         })
             .then(response => {
                 if (!response.ok) throw new Error('Failed to load users');
