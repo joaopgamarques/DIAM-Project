@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
@@ -68,7 +69,7 @@ class Rating(models.Model):
     """A 1-5 star rating for a recipe."""
     recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name='ratings')
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='ratings')
-    score = models.IntegerField()
+    score = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
     comment = models.TextField(blank=True)
 
     def clean(self):
@@ -112,6 +113,9 @@ class Favorite(models.Model):
     """A user's favorite recipe."""
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='favorites')
     recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE)
+
+    class Meta:
+        unique_together = ['user', 'recipe']
 
     def __str__(self):
         return f"{self.user.username}'s favorite recipe {self.recipe.title}"

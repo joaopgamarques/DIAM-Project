@@ -258,7 +258,7 @@ def delete_recipe(request, recipe_id):
 @login_required(login_url='network:login')
 def feed(request):
     """Display the recipe feed with pagination and filters."""
-    recipes = Recipe.objects.filter(status='published').order_by('-publication_date')
+    recipes = Recipe.objects.filter(status='published').select_related('user').order_by('-publication_date')
 
     # Ingredient search
     q = request.GET.get('q', '').strip()
@@ -478,6 +478,8 @@ class UserListView(generics.ListAPIView):
 def get_user_messages(request):
     """Retrieve all messages for a user (sent and received)."""
     user_id = request.query_params.get('user_id')
+    if not user_id:
+        return Response({'error': 'user_id is required'}, status=status.HTTP_400_BAD_REQUEST)
     user_messages = Message.objects.filter(sender_id=user_id) | Message.objects.filter(receiver_id=user_id)
     serializer = MessageSerializer(user_messages, many=True)
     return Response(serializer.data)
@@ -489,6 +491,6 @@ def get_user_detail(request, pk):
     try:
         user = User.objects.get(pk=pk)
     except User.DoesNotExist:
-        return Response({'error': 'User not found'}, status=404)
+        return Response({'error': 'User not found'}, status=status.HTTP_404_NOT_FOUND)
     serializer = UserSerializer(user)
     return Response(serializer.data)

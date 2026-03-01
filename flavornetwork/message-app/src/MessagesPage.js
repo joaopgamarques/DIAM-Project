@@ -2,34 +2,43 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import './App.css';
 
+const API_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
+
 function MessagesPage() {
     const { userId } = useParams();
     const [messages, setMessages] = useState([]);
     const [username, setUsername] = useState('');
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
 
     useEffect(() => {
-        fetch(`http://127.0.0.1:8000/network/api/users/${userId}`, {
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Token ${localStorage.getItem('token')}`
-            }
-        })
-        .then(response => response.json())
-        .then(data => setUsername(data.username))
-        .catch(console.error);
+        setLoading(true);
+        setError('');
 
-        fetch(`http://127.0.0.1:8000/network/api/messages/by_user/?user_id=${userId}`, {
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Token ${localStorage.getItem('token')}`
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            const sortedMessages = data.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        Promise.all([
+            fetch(`${API_URL}/network/api/users/${userId}`, {
+                headers: { 'Content-Type': 'application/json' }
+            }).then(res => {
+                if (!res.ok) throw new Error('Failed to load user');
+                return res.json();
+            }),
+            fetch(`${API_URL}/network/api/messages/by_user/?user_id=${userId}`, {
+                headers: { 'Content-Type': 'application/json' }
+            }).then(res => {
+                if (!res.ok) throw new Error('Failed to load messages');
+                return res.json();
+            })
+        ])
+        .then(([userData, messagesData]) => {
+            setUsername(userData.username);
+            const sortedMessages = messagesData.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
             setMessages(sortedMessages);
+            setLoading(false);
         })
-        .catch(console.error);
+        .catch(err => {
+            setError(err.message);
+            setLoading(false);
+        });
     }, [userId]);
 
     const formatDate = (timestamp) => {
@@ -53,14 +62,27 @@ function MessagesPage() {
                     &#128172; Messages
                     {username && <span className="user-badge">@{username}</span>}
                 </h2>
-                <span className="message-count">
-                    {messages.length} message{messages.length !== 1 ? 's' : ''}
-                </span>
+                {!loading && !error && (
+                    <span className="message-count">
+                        {messages.length} message{messages.length !== 1 ? 's' : ''}
+                    </span>
+                )}
             </div>
 
             {/* Message list */}
             <div className="messages-body">
-                {messages.length > 0 ? (
+                {loading ? (
+                    <div className="messages-empty">
+                        <div className="icon">&#9203;</div>
+                        <h4>Loading messages...</h4>
+                    </div>
+                ) : error ? (
+                    <div className="messages-empty">
+                        <div className="icon">&#9888;</div>
+                        <h4>Something went wrong</h4>
+                        <p>{error}. Please try again later.</p>
+                    </div>
+                ) : messages.length > 0 ? (
                     messages.map(message => (
                         <div key={message.id} className="message-bubble">
                             <div className="message-meta">

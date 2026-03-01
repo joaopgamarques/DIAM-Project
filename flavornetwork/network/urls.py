@@ -64,7 +64,7 @@ urlpatterns = [
     # This URL handles the deletion of a user.
     path('delete-user/', views.delete_user, name='delete-user'),
     # This URL handles the rating of a recipe
-    path('recipes/<int:recipe_id>/rate/', views.rate_recipe, name='rate-view'),
+    path('recipes/<int:recipe_id>/rate/', views.rate_recipe, name='rate-recipe'),
     # This URL handles the remove of a recipe from a challenge
     path('challenges/<int:challenge_id>/remove-recipe/<int:recipe_id>/', views.remove_recipe_from_challenge, name='remove-recipe-from-challenge'),
 ]

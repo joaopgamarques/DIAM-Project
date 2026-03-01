@@ -144,19 +144,3 @@ function startRating() {
         });
     });
 }
-
-function handleClick(element) {
-    element.classList.toggle('clicked');
-}
-
-function toggleDisplay(id) {
-    let feedInfo = document.getElementById('feed-info');
-    let feedComments = document.getElementById('feed-comments');
-    if (id === 'feed-info') {
-        feedInfo.style.display = 'block';
-        feedComments.style.display = 'none';
-    } else if (id === 'feed-comments') {
-        feedComments.style.display = 'block';
-        feedInfo.style.display = 'none';
-    }
-}
