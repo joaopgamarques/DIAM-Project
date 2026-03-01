@@ -63,14 +63,15 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 ]
+CORS_ALLOW_CREDENTIALS = True
 
 # Message app URL (React SPA)
-MESSAGE_APP_URL = os.environ.get('MESSAGE_APP_URL', 'http://localhost:3000')
+MESSAGE_APP_URL = os.environ.get('MESSAGE_APP_URL', 'http://127.0.0.1:3000')
 
 # Django REST Framework
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework.authentication.SessionAuthentication',
+        'network.authentication.CsrfExemptSessionAuthentication',
     ],
 }
 
