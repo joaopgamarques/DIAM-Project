@@ -258,27 +258,14 @@ def delete_recipe(request, recipe_id):
 @login_required(login_url='network:login')
 def feed(request):
     """Display the recipe feed with pagination."""
-    published_recipes = Recipe.objects.filter(status='published').order_by('publication_date')
-    paginator = Paginator(published_recipes, 1)
+    published_recipes = Recipe.objects.filter(status='published').order_by('-publication_date')
+    paginator = Paginator(published_recipes, 6)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
-
-    if page_obj.object_list:
-        current_recipe = page_obj.object_list[0]
-        comments = Comment.objects.filter(recipe=current_recipe).order_by('-publication_date')
-        ingredients_list = [i.strip() for i in current_recipe.ingredients.split(';') if i]
-        recipe_owner = current_recipe.user_id
-    else:
-        comments = Comment.objects.none()
-        ingredients_list = []
-        recipe_owner = None
 
     return render(request, 'network/feed.html', {
         'page_obj': page_obj,
         'profile': request.user.profile,
-        'comments': comments,
-        'ingredients_list': ingredients_list,
-        'recipe_owner': recipe_owner,
     })
 
 
