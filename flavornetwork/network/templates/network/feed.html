@@ -6,15 +6,62 @@
 {% block feed %}
 <div class="home-div">
     <h2><i class="fa fa-cutlery me-2" style="color: var(--color-primary);"></i>Recipe Feed</h2>
+
+    <!-- Filter Bar -->
+    <form method="get" class="feed-filters mb-4">
+        <div class="feed-filters-row">
+            <div class="feed-filter-group feed-filter-group--search">
+                <label for="q"><i class="fa fa-search me-1"></i> Ingredient</label>
+                <input type="text" id="q" name="q" value="{{ current_q }}" placeholder="e.g. chicken, garlic..." class="form-control">
+            </div>
+            <div class="feed-filter-group">
+                <label for="prep"><i class="fa fa-clock-o me-1"></i> Prep Time</label>
+                <select id="prep" name="prep" class="form-select">
+                    <option value="">All</option>
+                    <option value="30" {% if current_prep == '30' %}selected{% endif %}>Under 30 min</option>
+                    <option value="60" {% if current_prep == '60' %}selected{% endif %}>30 – 60 min</option>
+                    <option value="60+" {% if current_prep == '60+' %}selected{% endif %}>Over 60 min</option>
+                </select>
+            </div>
+            <div class="feed-filter-group">
+                <label for="cal"><i class="fa fa-fire me-1"></i> Calories</label>
+                <select id="cal" name="cal" class="form-select">
+                    <option value="">All</option>
+                    <option value="300" {% if current_cal == '300' %}selected{% endif %}>Under 300</option>
+                    <option value="600" {% if current_cal == '600' %}selected{% endif %}>300 – 600</option>
+                    <option value="600+" {% if current_cal == '600+' %}selected{% endif %}>Over 600</option>
+                </select>
+            </div>
+            <div class="feed-filter-actions">
+                <button type="submit" class="custom-btn-style">
+                    <i class="fa fa-filter me-1"></i> Filter
+                </button>
+                {% if current_q or current_prep or current_cal %}
+                <a href="{% url 'network:feed' %}" class="btn feed-btn-clear">
+                    <i class="fa fa-times me-1"></i> Clear
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+
     <div class="row">
         {% for recipe in page_obj %}
             {% include "network/_recipe_card.html" with recipe=recipe %}
         {% empty %}
             <div class="col-12">
                 <div class="empty-state">
-                    <i class="fa fa-cutlery"></i>
-                    <h3>No recipes found</h3>
-                    <p>Check back later for delicious new recipes!</p>
+                    <i class="fa fa-search"></i>
+                    {% if current_q or current_prep or current_cal %}
+                        <h3>No recipes match your filters</h3>
+                        <p>Try adjusting your search or filter criteria.</p>
+                        <a href="{% url 'network:feed' %}" class="custom-btn-style mt-3">
+                            <i class="fa fa-times me-1"></i> Clear Filters
+                        </a>
+                    {% else %}
+                        <h3>No recipes found</h3>
+                        <p>Check back later for delicious new recipes!</p>
+                    {% endif %}
                 </div>
             </div>
         {% endfor %}
@@ -25,7 +72,7 @@
         <ul class="pagination justify-content-center mb-0">
             {% if page_obj.has_previous %}
             <li class="page-item">
-                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if current_q %}&q={{ current_q }}{% endif %}{% if current_prep %}&prep={{ current_prep }}{% endif %}{% if current_cal %}&cal={{ current_cal }}{% endif %}">
                     <i class="fa fa-chevron-left"></i>
                 </a>
             </li>
@@ -38,14 +85,14 @@
                 </li>
                 {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
                 <li class="page-item">
-                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    <a class="page-link" href="?page={{ num }}{% if current_q %}&q={{ current_q }}{% endif %}{% if current_prep %}&prep={{ current_prep }}{% endif %}{% if current_cal %}&cal={{ current_cal }}{% endif %}">{{ num }}</a>
                 </li>
                 {% endif %}
             {% endfor %}
 
             {% if page_obj.has_next %}
             <li class="page-item">
-                <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if current_q %}&q={{ current_q }}{% endif %}{% if current_prep %}&prep={{ current_prep }}{% endif %}{% if current_cal %}&cal={{ current_cal }}{% endif %}">
                     <i class="fa fa-chevron-right"></i>
                 </a>
             </li>

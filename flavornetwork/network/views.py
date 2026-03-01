@@ -257,15 +257,42 @@ def delete_recipe(request, recipe_id):
 
 @login_required(login_url='network:login')
 def feed(request):
-    """Display the recipe feed with pagination."""
-    published_recipes = Recipe.objects.filter(status='published').order_by('-publication_date')
-    paginator = Paginator(published_recipes, 6)
+    """Display the recipe feed with pagination and filters."""
+    recipes = Recipe.objects.filter(status='published').order_by('-publication_date')
+
+    # Ingredient search
+    q = request.GET.get('q', '').strip()
+    if q:
+        recipes = recipes.filter(ingredients__icontains=q)
+
+    # Prep time filter
+    prep = request.GET.get('prep', '')
+    if prep == '30':
+        recipes = recipes.filter(preparation_time__lte=30)
+    elif prep == '60':
+        recipes = recipes.filter(preparation_time__gt=30, preparation_time__lte=60)
+    elif prep == '60+':
+        recipes = recipes.filter(preparation_time__gt=60)
+
+    # Calories filter
+    cal = request.GET.get('cal', '')
+    if cal == '300':
+        recipes = recipes.filter(calories__lte=300)
+    elif cal == '600':
+        recipes = recipes.filter(calories__gt=300, calories__lte=600)
+    elif cal == '600+':
+        recipes = recipes.filter(calories__gt=600)
+
+    paginator = Paginator(recipes, 6)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
     return render(request, 'network/feed.html', {
         'page_obj': page_obj,
         'profile': request.user.profile,
+        'current_q': q,
+        'current_prep': prep,
+        'current_cal': cal,
     })
 
 
