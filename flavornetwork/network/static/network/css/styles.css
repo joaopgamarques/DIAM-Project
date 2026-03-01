@@ -879,6 +879,98 @@ footer {
 /* ============================================
    Feed Page
    ============================================ */
+
+/* Filter Bar */
+.feed-filters {
+    background: var(--color-bg-page);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+}
+
+.feed-filters-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.feed-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 150px;
+}
+
+.feed-filter-group--search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.feed-filter-group label {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text-muted);
+}
+
+.feed-filters .form-control,
+.feed-filters .form-select {
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    padding: 8px 12px;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.feed-filters .form-control:focus,
+.feed-filters .form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(232, 133, 12, 0.12);
+    outline: none;
+}
+
+.feed-filter-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.feed-btn-clear {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    padding: 8px 16px;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.feed-btn-clear:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-text-muted);
+    background: var(--color-bg-page);
+}
+
+@media (max-width: 576px) {
+    .feed-filters-row {
+        flex-direction: column;
+    }
+
+    .feed-filter-group {
+        min-width: 100%;
+    }
+
+    .feed-filter-actions {
+        width: 100%;
+    }
+
+    .feed-filter-actions .custom-btn-style {
+        flex: 1;
+    }
+}
+
+/* Pagination */
 .feed-pagination .pagination {
     gap: 4px;
 }
