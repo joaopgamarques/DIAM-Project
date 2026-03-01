@@ -355,10 +355,6 @@ footer {
     border-bottom: 2px solid var(--color-primary-subtle);
 }
 
-.home-div.normal {
-    width: calc(100% - 500px);
-}
-
 .home-div.open {
     width: 100%;
 }
@@ -1041,17 +1037,6 @@ footer {
 /* ============================================
    Pagination & Interactive Elements
    ============================================ */
-.circular-btn {
-    border-radius: var(--radius-full);
-    padding: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    transition: all var(--transition-normal);
-}
-
 .btn img {
     width: 20px;
     height: auto;
@@ -1067,40 +1052,6 @@ footer {
 .red-cross:hover {
     transform: scale(1.15);
     opacity: 1;
-}
-
-.a-view-recipe {
-    color: inherit;
-    text-decoration: none;
-}
-
-.a-view-recipe:hover, .a-view-recipe:focus {
-    background: none;
-    opacity: 1;
-}
-
-.blink-orange {
-    border: 1.5px solid var(--color-primary);
-    background-color: var(--color-bg-card);
-    transition: all var(--transition-normal);
-}
-
-.blink-orange:hover {
-    background-color: var(--color-primary);
-    box-shadow: var(--shadow-md);
-}
-
-.blink-orange:hover img {
-    filter: brightness(0) invert(1);
-}
-
-.blink-orange:focus {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--color-primary-subtle);
-}
-
-.clicked {
-    background-color: var(--color-primary);
 }
 
 /* ============================================

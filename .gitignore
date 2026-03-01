@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Django
+*.sqlite3
+flavornetwork/media/
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+*.env.local
+
+# Node / React
+flavornetwork/message-app/node_modules/
+flavornetwork/message-app/build/
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+
+# Claude
+.claude/
+flavornetwork/.claude/

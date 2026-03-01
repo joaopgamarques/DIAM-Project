@@ -4,6 +4,8 @@ import UsersDropdown from './UsersDropdown';
 import MessagesPage from './MessagesPage';
 import './App.css';
 
+const API_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
+
 function App() {
   const [senderId, setSenderId] = useState('');
   const [receiverId, setReceiverId] = useState('');
@@ -25,7 +27,7 @@ function App() {
       message: message
     };
 
-    fetch('http://127.0.0.1:8000/network/api/messages/', {
+    fetch(`${API_URL}/network/api/messages/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(messageData)
@@ -60,7 +62,7 @@ function App() {
                 <p className="header-subtitle">Flavor Network</p>
               </div>
             </Link>
-            <a href="http://127.0.0.1:8000/network/" className="header-back">
+            <a href={`${API_URL}/network/`} className="header-back">
               &#8592; Back to app
             </a>
           </div>
