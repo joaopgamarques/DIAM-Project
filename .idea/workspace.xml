@@ -6,7 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="334a8e1b-70a1-4204-9c28-66f037fc7135" name="Changes" comment="Add Mediterranean and Spice Explorer challenges">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flavornetwork/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/flavornetwork/db.sqlite3" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,6 +47,16 @@
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/joaopgamarques/DIAM-Project.git&quot;,
     &quot;accountId&quot;: &quot;124905fd-3ff4-43e0-b3e5-e2fc73406812&quot;
+  },
+  &quot;recentNewPullRequestHead&quot;: {
+    &quot;server&quot;: {
+      &quot;useHttp&quot;: false,
+      &quot;host&quot;: &quot;github.com&quot;,
+      &quot;port&quot;: null,
+      &quot;suffix&quot;: null
+    },
+    &quot;owner&quot;: &quot;joaopgamarques&quot;,
+    &quot;repository&quot;: &quot;DIAM-Project&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
@@ -78,7 +87,7 @@
     "RunOnceActivity.pycharm.django.structure.promotion.once.per.project": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "ai.playground.ignore.import.keys.banner.in.settings": "true",
-    "git-widget-placeholder": "feature/feed-filters",
+    "git-widget-placeholder": "master",
     "last_opened_file_path": "C:/Users/joaop/PycharmProjects/DIAM-Project",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -212,7 +221,7 @@
       <workItem from="1772276436535" duration="3174000" />
       <workItem from="1772360856092" duration="68000" />
       <workItem from="1772360976193" duration="88000" />
-      <workItem from="1772366233810" duration="2049000" />
+      <workItem from="1772366233810" duration="2351000" />
     </task>
     <task id="LOCAL-00001" summary="Delete Hello World">
       <option name="closed" value="true" />
@@ -446,7 +455,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772358559064</updated>
     </task>
-    <option name="localTasksCounter" value="30" />
+    <task id="LOCAL-00030" summary="Add Mediterranean and Spice Explorer challenges">
+      <option name="closed" value="true" />
+      <created>1772368387998</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1772368387998</updated>
+    </task>
+    <option name="localTasksCounter" value="31" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
