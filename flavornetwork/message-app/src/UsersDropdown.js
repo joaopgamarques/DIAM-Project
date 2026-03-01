@@ -1,6 +1,6 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 
-function UsersDropdown({label, onChange, value}) {
+function UsersDropdown({ label, onChange, value }) {
     const [users, setUsers] = useState([]);
 
     useEffect(() => {
@@ -16,18 +16,16 @@ function UsersDropdown({label, onChange, value}) {
     }, []);
 
     return (
-        <div>
-            <label>
-                {label}
-                <select value={value} onChange={onChange}>
-                    <option value="">Select a User</option>
-                    {users.map(user => (
-                        <option key={user.id} value={user.id}>
-                            {user.username}
-                        </option>
-                    ))}
-                </select>
-            </label>
+        <div className="form-field">
+            <label>{label}</label>
+            <select value={value} onChange={onChange}>
+                <option value="">Select a user...</option>
+                {users.map(user => (
+                    <option key={user.id} value={user.id}>
+                        {user.username}
+                    </option>
+                ))}
+            </select>
         </div>
     );
 }
