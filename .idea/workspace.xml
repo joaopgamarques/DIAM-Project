@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="334a8e1b-70a1-4204-9c28-66f037fc7135" name="Changes" comment="Delete Hello World">
+    <list default="true" id="334a8e1b-70a1-4204-9c28-66f037fc7135" name="Changes" comment="Add Mediterranean and Spice Explorer challenges">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/flavornetwork/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/flavornetwork/db.sqlite3" afterDir="false" />
     </list>
@@ -46,7 +46,7 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/Rcarvalho18/Diam_project.git&quot;,
+    &quot;url&quot;: &quot;https://github.com/joaopgamarques/DIAM-Project.git&quot;,
     &quot;accountId&quot;: &quot;124905fd-3ff4-43e0-b3e5-e2fc73406812&quot;
   }
 }</component>
@@ -74,10 +74,11 @@
     "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.pycharm.django.structure.promotion.once.per.project": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "ai.playground.ignore.import.keys.banner.in.settings": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "feature/feed-filters",
     "last_opened_file_path": "C:/Users/joaop/PycharmProjects/DIAM-Project",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -209,6 +210,9 @@
       <workItem from="1715374762551" duration="734000" />
       <workItem from="1772276252347" duration="154000" />
       <workItem from="1772276436535" duration="3174000" />
+      <workItem from="1772360856092" duration="68000" />
+      <workItem from="1772360976193" duration="88000" />
+      <workItem from="1772366233810" duration="2049000" />
     </task>
     <task id="LOCAL-00001" summary="Delete Hello World">
       <option name="closed" value="true" />
@@ -434,7 +438,15 @@
       <option name="project" value="LOCAL" />
       <updated>1715214247722</updated>
     </task>
-    <option name="localTasksCounter" value="29" />
+    <task id="LOCAL-00029" summary="Add Mediterranean and Spice Explorer challenges">
+      <option name="closed" value="true" />
+      <created>1772358559064</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1772358559064</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -456,7 +468,8 @@
       <path value="$PROJECT_DIR$" />
     </ignored-roots>
     <MESSAGE value="Delete Hello World" />
-    <option name="LAST_COMMIT_MESSAGE" value="Delete Hello World" />
+    <MESSAGE value="Add Mediterranean and Spice Explorer challenges" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add Mediterranean and Spice Explorer challenges" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
