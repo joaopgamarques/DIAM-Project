@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="334a8e1b-70a1-4204-9c28-66f037fc7135" name="Changes" comment="Delete Hello World" />
+    <list default="true" id="334a8e1b-70a1-4204-9c28-66f037fc7135" name="Changes" comment="Delete Hello World">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flavornetwork/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/flavornetwork/db.sqlite3" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -74,6 +77,7 @@
     "RunOnceActivity.pycharm.django.structure.promotion.once.per.project": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "ai.playground.ignore.import.keys.banner.in.settings": "true",
+    "git-widget-placeholder": "master",
     "last_opened_file_path": "C:/Users/joaop/PycharmProjects/DIAM-Project",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
