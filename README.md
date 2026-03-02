@@ -120,3 +120,9 @@ python manage.py createsuperuser
 ```
 
 Admin users can access the Django admin panel at http://127.0.0.1:8000/admin/ and manage users/challenges from the app's navigation bar.
+
+## Authors
+
+- Joao Marques
+- Ricardo Carvalho
+- Ruben Gaspar
